@@ -1,0 +1,59 @@
+/// tcp <ipv4> <port>: sends "hello\n", then copies the reply to stdout.
+namespace tcp
+
+/// System calls: sysir.py gives each `sys_*` symbol its body, the system call instruction.
+/// They return the result, or -errno.
+extern service Sys {
+    fn socket(domain: i32, kind: i32, protocol: i32) -> i32 = "sys_socket"
+    fn connect(fd: i32, addr: u64, len: u64) -> i32 = "sys_connect"
+    fn read(fd: i32, buf: u64, len: u64) -> i32 = "sys_read"
+    fn write(fd: i32, buf: u64, len: u64) -> i32 = "sys_write"
+    fn exit(status: i32) = "sys_exit"
+}
+
+/// The real entry point. `argv` is the address of the array.
+@overflow(wrap)
+pub fn start(argc: u64, argv: u64) needs { Sys, std.Unsafe } {
+    // -1 or less, which socket() refuses, when an argument is missing
+    let fd = Sys.socket(2, 1, argc.to_i32() - 3)
+    // From the last argument to the first, x = x << 8 | number at every separator: five
+    // numbers later x is a sockaddr_in in network order, whose family started here.
+    let x: u64 = if std.os.macos() { 0x100200 } else { 0x20000 }
+    let k = argc - 1
+    while k != 0 {
+        let p = std.ffi.Ptr.from_raw<u64>(argv + k * 8).read()
+        let n: u64 = 0
+        while true {
+            let c = std.ffi.Ptr.from_raw<u8>(p).read().to_u64()
+            p += 1
+            if c & 16 == 0 {
+                x = (x << 8) | n
+                n = 0
+                if c == 0 { break }
+            } else {
+                n = n * 10 + c - 48
+            }
+        }
+        k -= 1
+    }
+    // argv[0] and argv[1] are free now: they hold the address, then the request and the reply.
+    let mem = std.ffi.MutPtr.from_raw<u64>(argv)
+    mem.write(x.swap_bytes())
+    // connect() returns 0, or a negative number which leaves no valid descriptor
+    fd = fd | Sys.connect(fd, argv, 16)
+    mem.write(0x0a6f6c6c6568) // "hello\n"
+    let out = fd
+    let len: i32 = 6
+    while true {
+        let _ = Sys.write(out, argv, len.to_u64())
+        len = Sys.read(fd, argv, len.to_u64())
+        if len <= 0 { break }
+        out = 1
+    }
+    Sys.exit(-len)
+}
+
+/// Never linked: it only makes the compiler emit `start`.
+pub fn main() {
+    provide { std.Unsafe } { provide { Sys } { start(0, 0) } }
+}

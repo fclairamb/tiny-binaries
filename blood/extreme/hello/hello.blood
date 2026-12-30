@@ -1,0 +1,18 @@
+namespace hello
+
+/// System calls: sysir.py gives each `sys_*` symbol its body, the system call instruction.
+extern service Sys {
+    fn write(fd: i32, buf: [u8]) -> i32 = "sys_write"
+    fn exit(status: i32) = "sys_exit"
+}
+
+/// The real entry point.
+pub fn start(_argc: u64, _argv: u64) needs { Sys } {
+    let _ = Sys.write(1, "Hello, World!\n")
+    Sys.exit(0)
+}
+
+/// Never linked: it only makes the compiler emit `start`.
+pub fn main() {
+    provide { Sys } { start(0, 0) }
+}

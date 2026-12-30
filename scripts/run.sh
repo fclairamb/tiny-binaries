@@ -54,7 +54,7 @@ if $command_mode; then
 fi
 
 langs=("$@")
-[[ ${#langs[@]} -gt 0 ]] || langs=(c go rust v asm)
+[[ ${#langs[@]} -gt 0 ]] || langs=(c go rust v blood asm)
 
 status=0
 for p in "${platforms[@]}"; do

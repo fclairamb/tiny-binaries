@@ -41,3 +41,21 @@ WORKDIR /src
 
 # Added for the asm/ entry; a separate layer keeps the toolchain layers above cached.
 RUN apt-get update && apt-get install -y --no-install-recommends nasm && rm -rf /var/lib/apt/lists/*
+
+# Added for the blood/ entry, also last to keep the layers above cached. The x86_64 compiler
+# needs an x86-64-v3 CPU: under Rosetta, which has no AVX2, it runs in qemu-user (slow, same
+# output).
+ARG BLOOD_VERSION=0.0.28
+RUN arch=x86_64 && { [ "$(dpkg --print-architecture)" != arm64 ] || arch=arm64; } \
+ && mkdir -p /opt/blood \
+ && curl -fsSL "https://github.com/anomalyco/blood/releases/download/v${BLOOD_VERSION}/blood-${BLOOD_VERSION}-linux-${arch}.tar.gz" | tar -xz -C /opt/blood \
+ && chmod -R a+rwX /opt/blood
+RUN [ "$(dpkg --print-architecture)" = arm64 ] || { \
+      apt-get update && apt-get install -y --no-install-recommends qemu-user && rm -rf /var/lib/apt/lists/* \
+      && mv /opt/blood/blood /opt/blood/blood-v3 \
+      && printf '%s\n' '#!/bin/sh' 'd=/opt/blood' \
+           'grep -qw avx2 /proc/cpuinfo && exec $d/blood-v3 "$@"' \
+           'exec qemu-x86_64 -cpu max $d/blood-v3 "$@"' > /opt/blood/blood \
+      && chmod +x /opt/blood/blood; }
+ENV PATH=/opt/blood:$PATH
+RUN blood -V
