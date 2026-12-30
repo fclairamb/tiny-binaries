@@ -1,8 +1,8 @@
 # tiny-binaries
 
-How small can a binary get? A hello world and a small TCP client, written in C, Go, Rust and V,
-built for macOS arm64 and Linux arm64/amd64, from the plain release build down to the smallest
-file that still passes the tests.
+How small can a binary get? A hello world and a small TCP client, written in C, Go, Rust, V
+and BLOOD, built for macOS arm64 and Linux arm64/amd64, from the plain release build down to the
+smallest file that still passes the tests.
 
 The rules are in [SPEC.md](SPEC.md). Every size below is a binary that passed `scripts/check.py`
 on its platform.
@@ -109,4 +109,5 @@ scripts/report.py                   # refresh the tables above
 ```
 
 The macOS builds need the toolchains on the host: Xcode command line tools, Go, Rust (with
-rustup for nightly), [V](https://vlang.io) and [TinyGo](https://tinygo.org).
+rustup for nightly), [V](https://vlang.io), [TinyGo](https://tinygo.org) and
+[BLOOD](https://blood-lang.org) 0.0.28 (`blood` on the `PATH`).

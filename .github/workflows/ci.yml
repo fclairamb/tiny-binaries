@@ -52,6 +52,10 @@ jobs:
           gh release download v0.43.0 -R tinygo-org/tinygo -p 'tinygo0.43.0.darwin-arm64.tar.gz' -D "$RUNNER_TEMP"
           tar -xzf "$RUNNER_TEMP/tinygo0.43.0.darwin-arm64.tar.gz" -C "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/tinygo/bin" >> "$GITHUB_PATH"
+          gh release download v0.0.28 -R anomalyco/blood -p 'blood-0.0.28-macos-arm64.tar.gz' -D "$RUNNER_TEMP"
+          mkdir "$RUNNER_TEMP/blood"
+          tar -xzf "$RUNNER_TEMP/blood-0.0.28-macos-arm64.tar.gz" -C "$RUNNER_TEMP/blood"
+          echo "$RUNNER_TEMP/blood" >> "$GITHUB_PATH"
           rustup toolchain install stable nightly-2026-10-20 --profile minimal --component rust-src
         env:
           GH_TOKEN: ${{ github.token }}

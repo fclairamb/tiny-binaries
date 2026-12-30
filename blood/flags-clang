@@ -1,0 +1,8 @@
+#!/bin/sh
+# BLOOD has no option for extra linker flags: build scripts set BLOOD_CC to this wrapper,
+# which adds $TINY_LDFLAGS when it links.
+for a in "$@"; do
+  case $a in -c | -S | -E | --version | -v | -dumpmachine | -print-*) exec "${TINY_CC:-clang}" "$@" ;; esac
+done
+# shellcheck disable=SC2086
+exec "${TINY_CC:-clang}" "$@" $TINY_LDFLAGS

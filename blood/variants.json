@@ -1,0 +1,7 @@
+{
+  "default": "blood build of the idiomatic std source, no option",
+  "optimized": "same source, flags only: --opt z --lto full and linker flags, then strip and sstrip (Linux) or machostrip.py (macOS)",
+  "extreme": "BLOOD source without its runtime or std I/O, compiled to LLVM IR; a generic pass turns the declared sys_* functions into system calls and adds the entry point, clang compiles it, generic tools write the headers",
+  "extreme-strict": "macOS: same program as extreme, a layout that codesign --verify --strict accepts",
+  "extreme-ffi": "macOS: same source as extreme, libSystem functions through FFI instead of system calls"
+}

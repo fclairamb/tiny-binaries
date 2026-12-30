@@ -1,0 +1,19 @@
+/// tcp <ipv4> <port>: sends "hello\n", then copies the reply to stdout.
+namespace tcp
+
+pub fn main() -> u8 needs { std.sys.Env, std.sys.Net, std.sys.Stdio } fails { std.sys.IoError, std.Malformed } {
+    let args = std.os.args()
+    if args.len() < 2 {
+        std.sys.Stdio.eprintln("usage: tcp <ipv4> <port>")
+        return 2
+    }
+    let conn = std.sys.Net.connect(std.sys.SocketAddr.parse("${args[0]}:${args[1]}")?, .None)?
+    defer std.sys.Net.close_quiet(move conn)
+    std.sys.Net.send(conn, "hello\n")?
+    let reply = std.bytes.Bytes.new()
+    while std.sys.Net.recv(conn, mut reply)? > 0 {
+        std.sys.Stdio.write_out(reply.view_of())?
+        reply.clear()
+    }
+    0
+}
