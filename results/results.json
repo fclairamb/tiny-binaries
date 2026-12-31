@@ -27,6 +27,48 @@
      "status": "PASS"
     }
    },
+   "blood": {
+    "hello-default": {
+     "bytes": 119066,
+     "status": "PASS"
+    },
+    "hello-extreme": {
+     "bytes": 16384,
+     "status": "PASS"
+    },
+    "hello-extreme-ffi": {
+     "bytes": 16405,
+     "status": "PASS"
+    },
+    "hello-extreme-strict": {
+     "bytes": 16516,
+     "status": "PASS"
+    },
+    "hello-optimized": {
+     "bytes": 66477,
+     "status": "PASS"
+    },
+    "tcp-default": {
+     "bytes": 386792,
+     "status": "PASS"
+    },
+    "tcp-extreme": {
+     "bytes": 16384,
+     "status": "PASS"
+    },
+    "tcp-extreme-ffi": {
+     "bytes": 16434,
+     "status": "PASS"
+    },
+    "tcp-extreme-strict": {
+     "bytes": 16516,
+     "status": "PASS"
+    },
+    "tcp-optimized": {
+     "bytes": 214765,
+     "status": "PASS"
+    }
+   },
    "c": {
     "hello-default": {
      "bytes": 33440,
@@ -211,6 +253,32 @@
      "status": "PASS"
     }
    },
+   "blood": {
+    "hello-default": {
+     "bytes": 82408,
+     "status": "PASS"
+    },
+    "hello-extreme": {
+     "bytes": 126,
+     "status": "PASS"
+    },
+    "hello-optimized": {
+     "bytes": 48920,
+     "status": "PASS"
+    },
+    "tcp-default": {
+     "bytes": 371056,
+     "status": "PASS"
+    },
+    "tcp-extreme": {
+     "bytes": 257,
+     "status": "PASS"
+    },
+    "tcp-optimized": {
+     "bytes": 231064,
+     "status": "PASS"
+    }
+   },
    "c": {
     "hello-default": {
      "bytes": 15952,
@@ -364,6 +432,32 @@
     },
     "tcp-optimized": {
      "bytes": 454,
+     "status": "PASS"
+    }
+   },
+   "blood": {
+    "hello-default": {
+     "bytes": 85040,
+     "status": "PASS"
+    },
+    "hello-extreme": {
+     "bytes": 136,
+     "status": "PASS"
+    },
+    "hello-optimized": {
+     "bytes": 50192,
+     "status": "PASS"
+    },
+    "tcp-default": {
+     "bytes": 382384,
+     "status": "PASS"
+    },
+    "tcp-extreme": {
+     "bytes": 304,
+     "status": "PASS"
+    },
+    "tcp-optimized": {
+     "bytes": 221944,
      "status": "PASS"
     }
    },
