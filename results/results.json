@@ -27,6 +27,48 @@
      "status": "PASS"
     }
    },
+   "blood": {
+    "hello-default": {
+     "bytes": 119066,
+     "status": "PASS"
+    },
+    "hello-extreme": {
+     "bytes": 16384,
+     "status": "PASS"
+    },
+    "hello-extreme-ffi": {
+     "bytes": 16405,
+     "status": "PASS"
+    },
+    "hello-extreme-strict": {
+     "bytes": 16516,
+     "status": "PASS"
+    },
+    "hello-optimized": {
+     "bytes": 66477,
+     "status": "PASS"
+    },
+    "tcp-default": {
+     "bytes": 386792,
+     "status": "PASS"
+    },
+    "tcp-extreme": {
+     "bytes": 16384,
+     "status": "PASS"
+    },
+    "tcp-extreme-ffi": {
+     "bytes": 16434,
+     "status": "PASS"
+    },
+    "tcp-extreme-strict": {
+     "bytes": 16516,
+     "status": "PASS"
+    },
+    "tcp-optimized": {
+     "bytes": 214765,
+     "status": "PASS"
+    }
+   },
    "c": {
     "hello-default": {
      "bytes": 33440,
@@ -211,13 +253,39 @@
      "status": "PASS"
     }
    },
+   "blood": {
+    "hello-default": {
+     "bytes": 82408,
+     "status": "PASS"
+    },
+    "hello-extreme": {
+     "bytes": 126,
+     "status": "PASS"
+    },
+    "hello-optimized": {
+     "bytes": 48920,
+     "status": "PASS"
+    },
+    "tcp-default": {
+     "bytes": 371056,
+     "status": "PASS"
+    },
+    "tcp-extreme": {
+     "bytes": 257,
+     "status": "PASS"
+    },
+    "tcp-optimized": {
+     "bytes": 231064,
+     "status": "PASS"
+    }
+   },
    "c": {
     "hello-default": {
      "bytes": 15952,
      "status": "PASS"
     },
     "hello-extreme": {
-     "bytes": 126,
+     "bytes": 123,
      "status": "PASS"
     },
     "hello-optimized": {
@@ -233,7 +301,7 @@
      "status": "PASS"
     },
     "tcp-extreme": {
-     "bytes": 281,
+     "bytes": 232,
      "status": "PASS"
     },
     "tcp-optimized": {
@@ -271,7 +339,7 @@
      "status": "PASS"
     },
     "tcp-extreme": {
-     "bytes": 268,
+     "bytes": 248,
      "status": "PASS"
     },
     "tcp-optimized": {
@@ -289,7 +357,7 @@
    },
    "rust": {
     "hello-default": {
-     "bytes": 444768,
+     "bytes": 446072,
      "status": "PASS"
     },
     "hello-extreme": {
@@ -301,12 +369,12 @@
      "status": "PASS"
     },
     "tcp-default": {
-     "bytes": 458736,
+     "bytes": 460256,
      "status": "PASS"
     },
     "tcp-extreme": {
      "bytes": 234,
-     "status": "FAIL"
+     "status": "PASS"
     },
     "tcp-optimized": {
      "bytes": 17432,
@@ -319,7 +387,7 @@
      "status": "PASS"
     },
     "hello-extreme": {
-     "bytes": 124,
+     "bytes": 123,
      "status": "PASS"
     },
     "hello-optimized": {
@@ -331,7 +399,7 @@
      "status": "PASS"
     },
     "tcp-extreme": {
-     "bytes": 237,
+     "bytes": 231,
      "status": "PASS"
     },
     "tcp-optimized": {
@@ -347,7 +415,7 @@
      "status": "PASS"
     },
     "hello-extreme": {
-     "bytes": 132,
+     "bytes": 124,
      "status": "PASS"
     },
     "hello-optimized": {
@@ -359,11 +427,37 @@
      "status": "PASS"
     },
     "tcp-extreme": {
-     "bytes": 304,
+     "bytes": 276,
      "status": "PASS"
     },
     "tcp-optimized": {
      "bytes": 454,
+     "status": "PASS"
+    }
+   },
+   "blood": {
+    "hello-default": {
+     "bytes": 85040,
+     "status": "PASS"
+    },
+    "hello-extreme": {
+     "bytes": 136,
+     "status": "PASS"
+    },
+    "hello-optimized": {
+     "bytes": 50192,
+     "status": "PASS"
+    },
+    "tcp-default": {
+     "bytes": 382384,
+     "status": "PASS"
+    },
+    "tcp-extreme": {
+     "bytes": 304,
+     "status": "PASS"
+    },
+    "tcp-optimized": {
+     "bytes": 221944,
      "status": "PASS"
     }
    },
@@ -373,7 +467,7 @@
      "status": "PASS"
     },
     "hello-extreme": {
-     "bytes": 136,
+     "bytes": 124,
      "status": "PASS"
     },
     "hello-optimized": {
@@ -389,7 +483,7 @@
      "status": "PASS"
     },
     "tcp-extreme": {
-     "bytes": 316,
+     "bytes": 264,
      "status": "PASS"
     },
     "tcp-optimized": {
@@ -407,7 +501,7 @@
      "status": "PASS"
     },
     "hello-extreme": {
-     "bytes": 132,
+     "bytes": 120,
      "status": "PASS"
     },
     "hello-optimized": {
@@ -427,7 +521,7 @@
      "status": "PASS"
     },
     "tcp-extreme": {
-     "bytes": 300,
+     "bytes": 264,
      "status": "PASS"
     },
     "tcp-optimized": {
@@ -445,7 +539,7 @@
    },
    "rust": {
     "hello-default": {
-     "bytes": 468872,
+     "bytes": 467928,
      "status": "PASS"
     },
     "hello-extreme": {
@@ -457,12 +551,12 @@
      "status": "PASS"
     },
     "tcp-default": {
-     "bytes": 473512,
+     "bytes": 472912,
      "status": "PASS"
     },
     "tcp-extreme": {
      "bytes": 264,
-     "status": "FAIL"
+     "status": "PASS"
     },
     "tcp-optimized": {
      "bytes": 18848,
@@ -475,7 +569,7 @@
      "status": "PASS"
     },
     "hello-extreme": {
-     "bytes": 132,
+     "bytes": 124,
      "status": "PASS"
     },
     "hello-optimized": {
@@ -487,7 +581,7 @@
      "status": "PASS"
     },
     "tcp-extreme": {
-     "bytes": 304,
+     "bytes": 268,
      "status": "PASS"
     },
     "tcp-optimized": {
